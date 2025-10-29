@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treatments - HairCare Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+        body {
+      background-color: #000; /* pure black */
+      color: #fff;
+      line-height: 1.6;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Navbar */
+     /* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 15px rgba(255,255,255,0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #000;
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+    .cart-icon {
+      width: 42px;
+      height: 42px;
+      border: 2px solid white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .cart-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    /* ===== Treatment Section ===== */
+    .treatment-section {
+      background: linear-gradient(120deg, rgba(0, 0, 0, 0.95), rgba(30, 30, 30, 0.95)),
+        url('https://images.unsplash.com/photo-1596464716121-1d8b8b2c8782?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 100vh;
+      padding: 60px 10%;
+      color: white;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    .section-title {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+      animation: fadeIn 2s ease;
+    }
+
+    /* Flip Cards */
+    .treatment-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      justify-items: center;
+    }
+
+    .flip-card {
+      background: transparent;
+      width: 280px;
+      height: 350px;
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+    }
+
+    .flip-front img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+      filter: brightness(0.9);
+      transition: 0.4s;
+    }
+
+    .flip-front h2 {
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      padding: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .flip-card:hover .flip-front img {
+      transform: scale(1.05);
+      filter: brightness(1.05);
+    }
+
+    .flip-back {
+      background: rgba(15, 15, 15, 0.95);
+      color: white;
+      transform: rotateY(180deg);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .flip-back h3 {
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .flip-back p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .flip-back .btn {
+      background: white;
+      color: black;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .flip-back .btn:hover {
+      background: #000;
+      color: #fff;
+      transform: scale(1.1);
+      border: 1px solid #fff;
+    }
+
+    /* Animation Effects */
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      padding: 50px 10% 20px;
+      border-top: 1px solid #222;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-box h3 {
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .footer-box ul {
+      list-style: none;
+    }
+
+    .footer-box ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-box ul li a:hover {
+      color: white;
+    }
+
+    .footer-box form {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .footer-box input {
+      padding: 8px;
+      border: none;
+      border-radius: 20px;
+      outline: none;
+      flex: 1;
+    }
+
+    .footer-box button {
+      background: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .footer-box button:hover {
+      background: #000;
+      color: #fff;
+      border: 1px solid #fff;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Social Icons */
+    .social-icons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .social-icons .icon {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    .social-icons .icon:hover {
+      transform: scale(1.1);
+      background: #000;
+      border: 1px solid #fff;
+    }
+
+    .social-icons .icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #000;
+      transition: 0.3s;
+    }
+
+    .social-icons .icon:hover svg {
+      fill: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+        <div class="logo"><img src="logo_for_website-removebg-preview.png" alt="" height="50px" width="30px">HairCare Hub</div>
+      <ul class="nav-links">
+        <li><a href="http://127.0.0.1:5500/new%20web.html#">Home</a></li>
+        <li><a href="http://127.0.0.1:5500/treatment.html" class="active">Treatments</a></li>
+        <li><a href="http://127.0.0.1:5500/ramidie(1).html">Remedies</a></li>
+          <li><a href="http://127.0.0.1:5500/product.html">Products</a></li>
+        <li><a href="http://127.0.0.1:5500/Gallery.html">Gallery</a></li>
+        <li><a href="http://127.0.0.1:5500/latest.html">Latest</a></li>
+        <li><a href="http://127.0.0.1:5500/contect.html">Contact</a></li>
+        <div class="cart-icon">
+   <a href="http://127.0.0.1:5500/order(2).html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M7 18c-1.104 0-1.99.896-1.99 2S5.896 22 7 22s2-.896 2-2-.896-2-2-2zm10 0c-1.104 
+             0-1.99.896-1.99 2S15.896 22 17 22s2-.896 2-2-.896-2-2-2zM7.334 6l.664 3h8.605l1.776-3H7.334zM6 
+             4h13l-3 5H9l-1 5h9a1 1 0 0 1 0 2H8a1 1 0 0 1-.98-.804L5.24 4H2V2h4a1 1 0 0 1 .98.804L6 4z"/>
+  </svg>
+</div></a>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Treatment Section -->
+  <section class="treatment-section">
+    <h1 class="section-title">Our Premium Hair Equipment</h1>
+    <p class="section-subtitle">Transform your hair with our expert care</p>
+
+    <div class="treatment-container">
+
+      <!-- ========== 16 Flip Cards ========== -->
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Professional Hair Dryer 1.jpg" alt="">
+          <h2>Hair Dryer</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Drye</h3>
+          <p>Deep nourishment to relax scalp & restore shine.</p>
+          <a href="http://127.0.0.1:5500/euipcard1.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Straightener 1.jpg" alt="">
+          <h2>Hair Straightener</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Straightener </h3>
+          <p>Vibrant shades to match your style & personality.</p>
+          <a href="http://127.0.0.1:5500/equipcard2.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Curling Iron 1.jpg" alt="">
+          <h2>Curling Iron  </h2>
+        </div>
+        <div class="flip-back">
+          <h3>Curling Iron  </h3>
+          <p>Frizz-free, smooth & shiny hair that lasts long.</p>
+          <a href="http://127.0.0.1:5500/equipcard3.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Crimper 1.jpg" alt="">
+          <h2>Hair Crimper</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Crimper</h3>
+          <p>Trendy and classic haircuts by top stylists.</p>
+          <a href="http://127.0.0.1:5500/equipcard4.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Ultrasonic Hair Iron 1.jpg" alt="">
+          <h2>Ultrasonic Hair Iron  </h2>
+        </div>
+        <div class="flip-back">
+          <h3>Ultrasonic Hair Iron  </h3>
+          <p>Get naturally straight, smooth & silky hair instantly.</p>
+          <a href="http://127.0.0.1:5500/equipcard5.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./LED Hair Growth Comb 1.jpg" alt="">
+          <h2>LED Hair Growth Comb</h2>
+        </div>
+        <div class="flip-back">
+          <h3>LED Hair Growth Comb</h3>
+          <p>Boost blood flow & relax your mind with spa oil massage.</p>
+          <a href="http://127.0.0.1:5500/equipmentcard6.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Blow Dryer Brush 1.jpg" alt="">
+          <h2>Blow Dryer Brush</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Blow Dryer Brush</h3>
+          <p>Repair damaged strands & restore youth to your hair.</p>
+          <a href="http://127.0.0.1:5500/equipcard7.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Volumizer 1.jpg" alt="">
+          <h2>Hair Volumizer</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Volumizer</h3>
+          <p>Precision trimming for sharp, modern beard styles.</p>
+          <a href="http://127.0.0.1:5500/equipcard 8.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Scalp Massager 1.jpg" alt="">
+          <h2>Scalp Massager </h2>
+        </div>
+        <div class="flip-back">
+          <h3> Scalp Massager  </h3>
+          <p>Instant volume & length with high-quality extensions.</p>
+          <a href="http://127.0.0.1:5500/equipcard9.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Cutting Scissors 1.jpg" alt="">
+          <h2>Hair Cutting Scissors</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Cutting Scissors</h3>
+          <p>Sleek, straight & shiny hair for a bold new look.</p>
+          <a href="http://127.0.0.1:5500/equipcard10.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Round Styling Brush 1.jpg" alt="">
+          <h2> Round Styling Brush</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Round Styling Brush</h3>
+          <p>Repair & hydrate your hair with warm oil relaxation.</p>
+          <a href="http://127.0.0.1:5500/equipcard11.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Flat Iron Comb 1.jpg" alt="">
+          <h2>Flat Iron Comb</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Flat Iron Comb</h3>
+          <p>Add gloss & shine with our professional polish coat.</p>
+          <a href="http://127.0.0.1:5500/equipcard12.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Diffuser 1.jpg" alt="">
+          <h2>Hair Diffuser</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Diffuser</h3>
+          <p>Remove build-up & rejuvenate your hair roots naturally.</p>
+          <a href="http://127.0.0.1:5500/euipcard13.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="Hair Ozone Machin 1.jpg" alt="">
+          <h2>Hair Ozone Machine</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Ozone Machine</h3>
+          <p>Reduce hair fall with advanced natural therapies.</p>
+          <a href="http://127.0.0.1:5500/equicard14.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Keratin Treatment Machine 1.jpg" alt="">
+          <h2>Keratin Treatment  </h2>
+        </div>
+        <div class="flip-back">
+          <h3>Keratin Treatment  </h3>
+          <p>Boost shine & color vibrancy for a radiant finish.</p>
+          <a href="http://127.0.0.1:5500/equipcard15.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+<div class="flip-card"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="./Hair Cutting Scissors 1.jpg" alt="">
+          <h2>Hair Cutting Scissors</h2>
+        </div>
+        <div class="flip-back">
+          <h3>Hair Cutting Scissors</h3>
+          <p>Sleek, straight & shiny hair for a bold new look.</p>
+          <a href="http://127.0.0.1:5500/equipcard10.html" class="btn">View Details</a>
+        </div>
+      </div></div>
+       
+
+       
+
+    
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-box">
+        <h3>Contact Info</h3>
+        <p>📍 1209 Mountain Road PL NE, Albuquerque, NM 87110</p>
+        <p>📞 +1 214-807-1363</p>
+        <p>✉️ haircarehub@gmail.com</p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Information</h3>
+        <ul>
+         <li><a href="http://127.0.0.1:5500/new%20web.html#">Home</a></li>
+        <li><a href="http://127.0.0.1:5500/treatment.html" class="active">Treatments</a></li>
+        <li><a href="http://127.0.0.1:5500/ramidie(1).html">Remedies</a></li>
+          <li><a href="http://127.0.0.1:5500/product.html">Products</a></li>
+        <li><a href="http://127.0.0.1:5500/Gallery.html">Gallery</a></li>
+        <li><a href="http://127.0.0.1:5500/latest.html">Latest</a></li>
+        <li><a href="http://127.0.0.1:5500/contect.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Newsletter</h3>
+        <p>Enter your email to stay updated:</p>
+        <form>
+          <input type="email" placeholder="Your Email" required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+     <div class="social-icons">
+  <a href="https://facebook.com/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="icon facebook">
+    <!-- Facebook SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.34 2 2 6.48 2 12.07 2 17.08 5.66 21.1 10.44 21.95v-6.86H8.3v-2.99h2.14V9.02c0-2.12 1.26-3.28 3.18-3.28.92 0 1.88.16 1.88.16v2.07h-1.06c-1.05 0-1.37.66-1.37 1.33v1.59h2.33l-.37 2.99h-1.96V21.95C18.34 21.1 22 17.08 22 12.07z"/></svg>
+  </a>
+
+  <a href="https://instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="icon instagram">
+    <!-- Instagram SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm6.5-1.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
+  </a>
+
+  <a href="https://twitter.com/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="icon twitter">
+    <!-- Twitter SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5.92c-.66.29-1.37.5-2.11.59.76-.46 1.35-1.2 1.63-2.08-.71.42-1.5.72-2.34.88A3.56 3.56 0 0 0 12.3 8.7c0 .28.03.55.1.81-2.96-.15-5.58-1.56-7.34-3.71-.31.52-.49 1.12-.49 1.76 0 1.22.62 2.3 1.56 2.93-.58-.02-1.12-.18-1.6-.44v.04c0 1.7 1.21 3.12 2.82 3.44-.3.08-.62.12-.95.12-.23 0-.46-.02-.68-.06.46 1.43 1.8 2.47 3.39 2.5A7.14 7.14 0 0 1 4 19.54 10.08 10.08 0 0 0 8.66 21c6.54 0 10.12-5.89 10.12-11 0-.17 0-.33-.01-.49.7-.5 1.3-1.12 1.78-1.83-.64.29-1.32.49-2.03.57z"/></svg>
+  </a>
+  </footer>
+</body>
+</html>
